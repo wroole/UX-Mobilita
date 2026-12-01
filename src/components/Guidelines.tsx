@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-const asset = (name: string) => `/assets/${name}`;
+import { createContext, useContext, useRef, useState } from "react";
+import { useFocusTrap } from "../lib/useFocusTrap";
+import { asset } from "./ui";
 
 type GuidelinesApi = { open: () => void };
 export const GuidelinesContext = createContext<GuidelinesApi>({ open: () => {} });
@@ -27,17 +28,7 @@ export default function GuidelinesPanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    panelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [onClose]);
+  useFocusTrap(panelRef, onClose);
 
   // Highlight the menu item for the section currently in view.
   const onScroll = () => {
@@ -70,7 +61,7 @@ export default function GuidelinesPanel({
         aria-labelledby="guidelines-title"
         className="animate-slide-in flex h-full w-full max-w-[560px] flex-col bg-white shadow-[-20px_0_40px_-12px_rgba(17,24,39,0.25)] outline-none"
       >
-        <div className="flex flex-col gap-[16px] border-b border-[#e5e7eb] px-[28px] pt-[24px] pb-[16px]">
+        <div className="flex flex-col gap-[16px] border-b border-[#e5e7eb] px-[20px] pt-[24px] pb-[16px] sm:px-[28px]">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-[4px]">
               <p className="font-inter-sb text-[16px] leading-[24px] font-semibold text-[#4b5563]">Passport upload</p>
@@ -103,7 +94,14 @@ export default function GuidelinesPanel({
           </nav>
         </div>
 
-        <div ref={scrollRef} onScroll={onScroll} className="flex flex-1 flex-col gap-[28px] overflow-y-auto px-[28px] py-[24px]">
+        <div
+          ref={scrollRef}
+          onScroll={onScroll}
+          tabIndex={0}
+          role="region"
+          aria-label="Guideline details"
+          className="flex flex-1 flex-col gap-[28px] overflow-y-auto px-[20px] py-[24px] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2563eb] sm:px-[28px]"
+        >
           <section id="guide-format" className="flex scroll-mt-4 flex-col gap-[12px]">
             <h3 className={sectionTitle}>Accepted format</h3>
             <div className="flex items-center gap-[16px] rounded-[12px] border border-[#b7d0fc] bg-[#edf4ff] px-[20px] py-[16px]">
@@ -170,7 +168,7 @@ export default function GuidelinesPanel({
           </section>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-[12px] border-t border-[#e5e7eb] px-[28px] py-[16px]">
+        <div className="flex flex-wrap items-center justify-end gap-[12px] border-t border-[#e5e7eb] px-[20px] py-[16px] sm:px-[28px]">
           {onContactSupport && (
             <button
               type="button"
