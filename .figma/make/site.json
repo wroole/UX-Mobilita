@@ -1,0 +1,10 @@
+{
+  "description": "Upload and confirm passport documents, with clear error guidance, support access, and an option to retry.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

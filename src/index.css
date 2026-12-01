@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Inter:Medium";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Inter:Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@theme {
+  --font-inter-r: "Inter:Regular", ui-sans-serif, system-ui, sans-serif;
+  --font-inter-m: "Inter:Medium", ui-sans-serif, system-ui, sans-serif;
+  --font-inter-sb: "Inter:Semi Bold", ui-sans-serif, system-ui, sans-serif;
+  --font-inter-b: "Inter:Bold", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter-r);
+    background: #fff;
+  }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-dialog-in { animation: dialog-in 180ms ease-out; }
+.animate-fade-in { animation: fade-in 180ms ease-out; }
+@keyframes slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.animate-slide-in { animation: slide-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
