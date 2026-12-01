@@ -17,13 +17,17 @@ export function GuidelinesBadge() {
   );
 }
 
-export function AppHeader() {
+export function AppHeader({ onGoHome }: { onGoHome: () => void }) {
   return (
     <header className="w-full border-b border-black bg-white">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-[48px]">
-        <p className="font-inter-b text-[28px] leading-[40px] font-bold tracking-[-0.56px] whitespace-nowrap text-[#111827]">
+        <button
+          type="button"
+          onClick={onGoHome}
+          className="font-inter-b text-[28px] leading-[40px] font-bold tracking-[-0.56px] whitespace-nowrap text-[#111827] cursor-pointer rounded-md hover:text-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563eb]"
+        >
           Mobilita
-        </p>
+        </button>
         <div className="flex h-[40px] w-[130px] shrink-0 items-center justify-center rounded-[20px] bg-[#f3f4f6] px-[16px]">
           <p className="font-inter-sb text-[18px] leading-[24px] font-semibold whitespace-nowrap text-[#4b5563]">Erasmus+</p>
         </div>
@@ -63,8 +67,7 @@ export function Page({
   contentClassName?: string;
 }) {
   return (
-    <div className="flex min-h-[100dvh] w-full flex-col bg-white">
-      <AppHeader />
+    <div className="flex w-full flex-1 flex-col bg-white">
       <main className="w-full flex-1">
         <div className={`mx-auto flex w-full max-w-[1440px] flex-col items-start px-5 sm:px-[48px] ${contentClassName}`}>
           {children}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import FilePicker, { type PickedFile } from "./components/FilePicker";
+import { AppHeader } from "./components/Layout";
 import GuidelinesPanel, { GuidelinesContext } from "./components/Guidelines";
 import Dashboard from "./screens/Dashboard";
 import Passport, { type PassportState } from "./screens/Passport";
@@ -29,42 +30,45 @@ export default function App() {
 
   return (
     <GuidelinesContext.Provider value={guidelinesApi}>
-      {screen === "dashboard" && (
-        <Dashboard
-          passportReady={passportReady}
-          onOpenPassport={() => setScreen("passport")}
-          onContactSupport={() => setScreen("support")}
-        />
-      )}
-      {screen === "passport" && (
-        <Passport
-          state={passportState}
-          onBack={() => setScreen("dashboard")}
-          onChooseFile={() => setPickerOpen(true)}
-          onGetSupport={() => setScreen("support")}
-          onMarkReady={() => {
-            setPassportReady(true);
-            setScreen("dashboard");
-          }}
-        />
-      )}
-      {screen === "support" && (
-        <Support onBack={() => setScreen(passportReady ? "dashboard" : "passport")} />
-      )}
-      {pickerOpen && <FilePicker onCancel={closePicker} onOpen={handleOpenFile} />}
-      {guidelinesOpen && (
-        <GuidelinesPanel
-          onClose={closeGuidelines}
-          onContactSupport={
-            screen === "support"
-              ? undefined
-              : () => {
-                  setGuidelinesOpen(false);
-                  setScreen("support");
-                }
-          }
-        />
-      )}
+      <div className="flex min-h-[100dvh] w-full flex-col">
+        <AppHeader onGoHome={() => setScreen("dashboard")} />
+        {screen === "dashboard" && (
+          <Dashboard
+            passportReady={passportReady}
+            onOpenPassport={() => setScreen("passport")}
+            onContactSupport={() => setScreen("support")}
+          />
+        )}
+        {screen === "passport" && (
+          <Passport
+            state={passportState}
+            onBack={() => setScreen("dashboard")}
+            onChooseFile={() => setPickerOpen(true)}
+            onGetSupport={() => setScreen("support")}
+            onMarkReady={() => {
+              setPassportReady(true);
+              setScreen("dashboard");
+            }}
+          />
+        )}
+        {screen === "support" && (
+          <Support onBack={() => setScreen(passportReady ? "dashboard" : "passport")} />
+        )}
+        {pickerOpen && <FilePicker onCancel={closePicker} onOpen={handleOpenFile} />}
+        {guidelinesOpen && (
+          <GuidelinesPanel
+            onClose={closeGuidelines}
+            onContactSupport={
+              screen === "support"
+                ? undefined
+                : () => {
+                    setGuidelinesOpen(false);
+                    setScreen("support");
+                  }
+            }
+          />
+        )}
+      </div>
     </GuidelinesContext.Provider>
   );
 }
