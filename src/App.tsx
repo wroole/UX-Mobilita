@@ -23,6 +23,12 @@ export default function App() {
 
   const closePicker = useCallback(() => setPickerOpen(false), []);
 
+  const resetScenario = () => {
+    setPassportState("not-started");
+    setPassportReady(false);
+    setScreen("dashboard");
+  };
+
   const handleOpenFile = (file: PickedFile) => {
     setPickerOpen(false);
     setPassportState(file === "pdf" ? "uploaded" : "failed");
@@ -35,6 +41,7 @@ export default function App() {
         {screen === "dashboard" && (
           <Dashboard
             passportReady={passportReady}
+            onRestart={resetScenario}
             onOpenPassport={() => setScreen("passport")}
             onContactSupport={() => setScreen("support")}
           />

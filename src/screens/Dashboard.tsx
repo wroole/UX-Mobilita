@@ -6,10 +6,12 @@ export default function Dashboard({
   passportReady,
   onOpenPassport,
   onContactSupport,
+  onRestart,
 }: {
   passportReady: boolean;
   onOpenPassport: () => void;
   onContactSupport: () => void;
+  onRestart: () => void;
 }) {
   const rows: Row[] = [
     {
@@ -81,6 +83,16 @@ export default function Dashboard({
             : "Next step: Upload your passport, then mark it as ready."}
         </p>
       </div>
+
+      {passportReady && (
+        <button
+          type="button"
+          onClick={onRestart}
+          className="min-h-[44px] self-end cursor-pointer rounded-md px-2 text-sm text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          Start over
+        </button>
+      )}
     </Page>
   );
 }
